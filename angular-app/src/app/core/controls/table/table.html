@@ -1,0 +1,19 @@
+<table>
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      @for (column of schema().columns; track $index) {
+        <th scope="col">{{ column.header }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (row of data(); track $index) {
+      <tr>
+        @for (column of schema().columns; track $index) {
+          <td>{{ renderValue(row, column) }}</td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>

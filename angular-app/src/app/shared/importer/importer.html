@@ -1,0 +1,14 @@
+<app-button text="Upload" />
+<input type="file" (change)="onFileChange($event)" accept=".xlsx,.xls" />
+
+<ul>
+  @for (sheet of this.excelSheets(); track $index) {
+    <li>
+      <a href="#!" (click)="$event.preventDefault(); selectSheet(sheet)">test</a>
+    </li>
+  }
+</ul>
+
+<app-table [schema]="tableSchema()" [data]="excelData()" />
+
+<pre>{{ excelData() | json }}</pre>
